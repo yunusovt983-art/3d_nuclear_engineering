@@ -14,7 +14,7 @@
 - [math.html](math.html) — математическая физика РД-0410: уравнения 0-D модели, допущения, NASA-7 и следующие уровни.
 - [physics.html](physics.html) — 0-D физическая модель: кинетика нейтронов, тепловой баланс, сопло и проверочный прогон; интерактивная 3D-модель.
 - [materials.html](materials.html) — материаловедческий слой: таймкоды, ZrH₂, бериллий, барабаны и ТВЭЛ; интерактивная 3D-модель с подсветкой узлов.
-- [docs/PHYSICS.md](docs/PHYSICS.md) и [docs/MATERIALS.md](docs/MATERIALS.md) — исходные текстовые заметки к этим страницам.
+- [docs/physics-source.md](docs/physics-source.md) и [docs/materials-source.md](docs/materials-source.md) — исходные текстовые заметки к этим страницам.
 - [docs/NEXT-PHYSICS.md](docs/NEXT-PHYSICS.md), [docs/video-evidence.json](docs/video-evidence.json) — следующие проверки и исходные данные разметки.
 - [preview.jpg](preview.jpg), [preview-physics.jpg](preview-physics.jpg), [preview-materials.jpg](preview-materials.jpg) — скриншоты стенда.
 
