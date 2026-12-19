@@ -2,12 +2,15 @@
 
 Публичная витрина, посвящённая советскому ядерному ракетному двигателю 11Б91 / РД-0410. Только статический сайт: исходный код движка в репозиторий не входит.
 
+Видео о ядерном ракетном двигателе: [YouTube · Фазовые переходы и Ядерный ракетный двигатель времен СССР](https://youtu.be/35jLkIaA5WQ).
+
 **Открыть сайт:** https://yunusovt983-art.github.io/3d_nuclear_engineering/
 
 ## Что здесь
 
 - [index.html](index.html) — интерактивный цифровой стенд: параметрический макет по присланному видео, разрез, рентген, подписи, частицы, 0-D разогрев и орбита.
 - [rd0410-video-concept.glb](rd0410-video-concept.glb) — модель, которую загружает стенд.
+- [math.html](math.html) — математическая физика РД-0410: уравнения 0-D модели, допущения, NASA-7 и следующие уровни.
 - [docs/PHYSICS.md](docs/PHYSICS.md) и [docs/MATERIALS.md](docs/MATERIALS.md) — что посчитано в 0-D модели, а какие названия материалов взяты из ролика.
 - [docs/NEXT-PHYSICS.md](docs/NEXT-PHYSICS.md), [docs/video-evidence.json](docs/video-evidence.json) — следующие проверки и исходные данные разметки.
 - [preview.jpg](preview.jpg), [preview-physics.jpg](preview-physics.jpg), [preview-materials.jpg](preview-materials.jpg) — скриншоты стенда.
