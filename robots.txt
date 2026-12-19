@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://yunusovt983-art.github.io/3d_nuclear_engineering/sitemap.xml
