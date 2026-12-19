@@ -10,6 +10,7 @@
 
 - [index.html](index.html) — интерактивный цифровой стенд: параметрический макет по присланному видео, разрез, рентген, подписи, частицы, 0-D разогрев и орбита.
 - [rd0410-video-concept.glb](rd0410-video-concept.glb) — модель, которую загружает стенд.
+- [history.html](history.html) — история создания РД-0410 / ЯРД 11Б91: хронология 1947–1988, энергетические пуски и испытания.
 - [math.html](math.html) — математическая физика РД-0410: уравнения 0-D модели, допущения, NASA-7 и следующие уровни.
 - [docs/PHYSICS.md](docs/PHYSICS.md) и [docs/MATERIALS.md](docs/MATERIALS.md) — что посчитано в 0-D модели, а какие названия материалов взяты из ролика.
 - [docs/NEXT-PHYSICS.md](docs/NEXT-PHYSICS.md), [docs/video-evidence.json](docs/video-evidence.json) — следующие проверки и исходные данные разметки.
