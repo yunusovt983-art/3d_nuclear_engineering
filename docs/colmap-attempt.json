@@ -1,0 +1,17 @@
+{
+  "tool": "pycolmap 4.2.1",
+  "range_seconds": [
+    20.2,
+    30.0
+  ],
+  "sample_fps": 2,
+  "images": 20,
+  "extracted_correspondences": 9510,
+  "reconstruction": {
+    "registered_images": 2,
+    "points3d": 531
+  },
+  "result": "negative screening",
+  "scope": "one CPU pass on contiguous exterior animation; not an exhaustive test of photogrammetry",
+  "reason": "the remaining images did not register; the animation changes cutaway material and geometry across the video"
+}
