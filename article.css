@@ -338,3 +338,6 @@
     .quote { margin: 20px 0 0; padding: 18px 22px 17px; border-left: 2px solid var(--cyan); border-radius: 0 16px 16px 0; background: rgba(5, 27, 37, .68); color: #bbdce5; font-size: clamp(14px, 1.3vw, 17px); line-height: 1.6; }
     .quote cite { display: block; margin-top: 9px; color: var(--dim); font: 500 9px/1.4 var(--mono); letter-spacing: .04em; font-style: normal; }
     @media (min-width: 821px) { .eq-grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+    .eyebrow--doc { margin-top: 20px; }
+    .source-block--flush { margin-top: 0; }
