@@ -341,3 +341,14 @@
 
     .eyebrow--doc { margin-top: 20px; }
     .source-block--flush { margin-top: 0; }
+    /* ---------- category catalogue ---------- */
+    .catalog-links { list-style: none; margin: 14px 0 0; padding: 0; border-top: 1px solid var(--line); }
+    .catalog-links li { padding: 11px 0 10px; border-bottom: 1px solid var(--line); }
+    .catalog-links li:last-child { border-bottom: 0; padding-bottom: 0; }
+    .catalog-links a { display: block; color: var(--ink); font-size: 15px; line-height: 1.3; text-decoration: none; }
+    .catalog-links a::after { content: " →"; color: var(--cyan); font: 500 11px var(--mono); }
+    .catalog-links a:hover { color: var(--cyan); }
+    .catalog-links span { display: block; margin-top: 4px; color: var(--muted); font-size: 11.5px; line-height: 1.48; }
+    .catalog-cat h3 { margin-bottom: 3px; }
+    .catalog-cat > p { max-width: 44ch; }
+    .catalog-meta { margin-top: 10px; color: var(--dim); font: 500 9px/1.4 var(--mono); letter-spacing: .06em; text-transform: uppercase; }
