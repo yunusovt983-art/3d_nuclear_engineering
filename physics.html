@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>0-D физическая модель РД-0410 — кинетика, тепловой баланс, сопло</title>
+  <meta name="description" content="Учебная 0-D модель РД-0410: точечная кинетика нейтронов, тепловой баланс активной зоны, сопло и тяга. Опорные точки, допущения и проверочный прогон.">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="author" content="Harness 3D">
+  <meta name="keywords" content="РД-0410, 11Б91, 0-D модель, точечная кинетика, тепловой баланс, сопло, ядерный ракетный двигатель">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:site_name" content="Harness 3D">
+  <meta property="og:title" content="0-D физическая модель РД-0410 — кинетика, тепло, сопло">
+  <meta property="og:description" content="Три замкнутых блока 0-D модели: нейтронная кинетика, тепловой баланс активной зоны и энергия сопла. Допущения названы прямо.">
+  <meta property="og:url" content="https://yunusovt983-art.github.io/3d_nuclear_engineering/physics.html">
+  <meta property="og:image" content="https://yunusovt983-art.github.io/3d_nuclear_engineering/og-physics.jpg">
+  <meta property="og:image:secure_url" content="https://yunusovt983-art.github.io/3d_nuclear_engineering/og-physics.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="0-D физическая модель РД-0410: от нейтрона и тепла до тяги.">
+  <meta property="article:published_time" content="2026-12-19">
+  <meta property="article:modified_time" content="2026-12-19">
+  <meta property="article:section" content="0-D физика">
+  <meta property="article:tag" content="РД-0410">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="0-D физическая модель РД-0410 — кинетика, тепло, сопло">
+  <meta name="twitter:description" content="Три замкнутых блока 0-D модели: нейтронная кинетика, тепловой баланс активной зоны и энергия сопла. Допущения названы прямо.">
+  <meta name="twitter:image" content="https://yunusovt983-art.github.io/3d_nuclear_engineering/og-physics.jpg">
+  <meta name="twitter:image:alt" content="0-D физическая модель РД-0410: от нейтрона и тепла до тяги.">
+  <link rel="canonical" href="https://yunusovt983-art.github.io/3d_nuclear_engineering/physics.html">
+  <link rel="sitemap" type="application/xml" href="https://yunusovt983-art.github.io/3d_nuclear_engineering/sitemap.xml">
+  <meta name="theme-color" content="#031017">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="article.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"
+      }
+    }
+  </script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://yunusovt983-art.github.io/3d_nuclear_engineering/#website","url":"https://yunusovt983-art.github.io/3d_nuclear_engineering/","name":"11Б91 / РД-0410 — цифровой стенд Harness_3D","description":"Учебный 3D-стенд советского ядерного ракетного двигателя 11Б91 / РД-0410.","inLanguage":"ru"},{"@type":"WebPage","@id":"https://yunusovt983-art.github.io/3d_nuclear_engineering/physics.html#webpage","url":"https://yunusovt983-art.github.io/3d_nuclear_engineering/physics.html","name":"0-D физическая модель РД-0410 — кинетика, тепловой баланс, сопло","description":"Учебная 0-D модель РД-0410: точечная кинетика нейтронов, тепловой баланс активной зоны, сопло и тяга. Опорные точки, допущения и проверочный прогон.","inLanguage":"ru","isPartOf":{"@id":"https://yunusovt983-art.github.io/3d_nuclear_engineering/#website"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://yunusovt983-art.github.io/3d_nuclear_engineering/og-physics.jpg","width":1200,"height":630},"dateModified":"2026-12-19","about":{"@id":"https://yunusovt983-art.github.io/3d_nuclear_engineering/#engine"}},{"@type":"TechArticle","@id":"https://yunusovt983-art.github.io/3d_nuclear_engineering/physics.html#article","headline":"0-D физическая модель РД-0410: кинетика, тепловой баланс, сопло","description":"Учебная 0-D модель РД-0410: точечная кинетика нейтронов, тепловой баланс активной зоны, сопло и тяга. Опорные точки, допущения и проверочный прогон.","url":"https://yunusovt983-art.github.io/3d_nuclear_engineering/physics.html","inLanguage":"ru","mainEntityOfPage":{"@id":"https://yunusovt983-art.github.io/3d_nuclear_engineering/physics.html#webpage"},"isPartOf":{"@id":"https://yunusovt983-art.github.io/3d_nuclear_engineering/#website"},"about":{"@id":"https://yunusovt983-art.github.io/3d_nuclear_engineering/#engine"},"isBasedOn":{"@id":"https://yunusovt983-art.github.io/3d_nuclear_engineering/#source-video"},"author":{"@type":"Organization","name":"Harness 3D","url":"https://github.com/yunusovt983-art"},"datePublished":"2026-12-19","dateModified":"2026-12-19","articleSection":["0-D физика","Ядерные ракетные двигатели"],"keywords":"РД-0410, 11Б91, 0-D физика, точечная кинетика, тепловой баланс, сопло, NASA-7","image":{"@type":"ImageObject","url":"https://yunusovt983-art.github.io/3d_nuclear_engineering/og-physics.jpg","width":1200,"height":630}},{"@type":"Thing","@id":"https://yunusovt983-art.github.io/3d_nuclear_engineering/#engine","name":"Ядерный ракетный двигатель 11Б91 / РД-0410","description":"Советский ядерный ракетный двигатель 11Б91 / РД-0410.","sameAs":["https://ru.wikipedia.org/wiki/%D0%A0%D0%94-0410"]},{"@type":"VideoObject","@id":"https://yunusovt983-art.github.io/3d_nuclear_engineering/#source-video","name":"Фазовые переходы и Ядерный ракетный двигатель времен СССР","description":"Исходный видеоролик, по которому собран цифровой стенд 11Б91 / РД-0410.","thumbnailUrl":["https://i.ytimg.com/vi/35jLkIaA5WQ/hqdefault.jpg"],"uploadDate":"2012-06-27","duration":"PT7M49S","contentUrl":"https://www.youtube.com/watch?v=35jLkIaA5WQ","embedUrl":"https://www.youtube.com/embed/35jLkIaA5WQ","url":"https://youtu.be/35jLkIaA5WQ","author":{"@type":"Organization","name":"Kot Begemot","url":"https://www.youtube.com/@KotBegemot"}},{"@type":"BreadcrumbList","@id":"https://yunusovt983-art.github.io/3d_nuclear_engineering/physics.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"11Б91 / РД-0410","item":"https://yunusovt983-art.github.io/3d_nuclear_engineering/"},{"@type":"ListItem","position":2,"name":"0-D физика","item":"https://yunusovt983-art.github.io/3d_nuclear_engineering/physics.html"}]},{"@type":"ItemList","@id":"https://yunusovt983-art.github.io/3d_nuclear_engineering/#site-nav","name":"Навигация по сайту","itemListElement":[{"@type":"SiteNavigationElement","position":1,"name":"Стенд","url":"https://yunusovt983-art.github.io/3d_nuclear_engineering/"},{"@type":"SiteNavigationElement","position":2,"name":"История","url":"https://yunusovt983-art.github.io/3d_nuclear_engineering/history.html"},{"@type":"SiteNavigationElement","position":3,"name":"Математическая физика","url":"https://yunusovt983-art.github.io/3d_nuclear_engineering/math.html"},{"@type":"SiteNavigationElement","position":4,"name":"0-D физика","url":"https://yunusovt983-art.github.io/3d_nuclear_engineering/physics.html"},{"@type":"SiteNavigationElement","position":5,"name":"Материалы","url":"https://yunusovt983-art.github.io/3d_nuclear_engineering/materials.html"},{"@type":"SiteNavigationElement","position":6,"name":"YouTube","url":"https://youtu.be/35jLkIaA5WQ"},{"@type":"SiteNavigationElement","position":7,"name":"GitHub","url":"https://github.com/yunusovt983-art/3d_nuclear_engineering"}]}]}</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к содержанию</a>
+
+  <nav class="topbar" aria-label="Основная навигация">
+    <div class="topbar__inner">
+      <a class="brand" href="index.html" aria-label="Harness 3D — цифровой стенд 11Б91 / РД-0410">
+        <span class="brand__mark" aria-hidden="true">◈</span>
+        <span class="brand__name">HARNESS 3D</span>
+        <span class="brand__badge">11Б91 / РД-0410</span>
+      </a>
+      <div class="topnav">
+        <a href="index.html">Стенд</a>
+        <a href="history.html">История</a>
+        <a href="math.html">Математическая физика</a>
+        <a href="physics.html" aria-current="page">0-D физика</a>
+        <a href="materials.html">Материалы</a>
+        <a href="https://youtu.be/35jLkIaA5WQ" target="_blank" rel="noopener">YouTube ↗</a>
+        <a href="https://github.com/yunusovt983-art/3d_nuclear_engineering" target="_blank" rel="noopener" class="topbar__repo">GitHub ↗</a>
+      </div>
+      <details class="topbar__mobile">
+        <summary>Меню</summary>
+        <div class="topbar__mobilelinks">
+          <a href="index.html">Стенд</a>
+          <a href="history.html">История</a>
+          <a href="math.html">Математическая физика</a>
+          <a href="physics.html" aria-current="page">0-D физика</a>
+          <a href="materials.html">Материалы</a>
+          <a href="https://youtu.be/35jLkIaA5WQ" target="_blank" rel="noopener">YouTube ↗</a>
+          <a href="https://github.com/yunusovt983-art/3d_nuclear_engineering" target="_blank" rel="noopener">GitHub ↗</a>
+        </div>
+      </details>
+    </div>
+  </nav>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap hero__grid">
+        <div>
+          <nav class="breadcrumbs" aria-label="Хлебные крошки">
+            <a href="index.html">11Б91 / РД-0410</a>
+            <span class="breadcrumbs__sep" aria-hidden="true">›</span>
+            <span class="breadcrumbs__now" aria-current="page">0-D физика</span>
+          </nav>
+          <p class="eyebrow" style="margin-top:20px">0-D физика · 11Б91 / РД-0410 · не CFD</p>
+          <h1 id="hero-title">0-D физическая модель <em>РД-0410.</em></h1>
+          <p class="lead">Три замкнутых блока: точечная кинетика нейтронов, тепловой баланс активной зоны и энергия сопла. От <strong>196 МВт</strong> до <strong>35,28 кН</strong> — на уровне ODE и алгебры. Допущения названы прямо: это не паспорт изделия.</p>
+          <div class="hero__actions">
+            <a class="btn btn--primary" href="index.html">Открыть 3D-стенд <span aria-hidden="true">→</span></a>
+            <a class="btn btn--ghost" href="math.html">Математическая физика <span aria-hidden="true">→</span></a>
+            <a class="btn btn--ghost" href="materials.html">Материаловедение <span aria-hidden="true">→</span></a>
+          </div>
+          <p class="source-line">Исходный текст: <a href="docs/PHYSICS.md">docs/PHYSICS.md</a> · <a href="docs/NEXT-PHYSICS.md">NEXT-PHYSICS.md</a> · Видео-источник: <a href="https://youtu.be/35jLkIaA5WQ" target="_blank" rel="noopener">YouTube ↗</a></p>
+        </div>
+
+        <aside class="hero__panel" aria-label="Опорные величины 0-D модели">
+          <div class="panel__head"><span>Опорная точка</span><span class="pill">L0 · ODE</span></div>
+          <dl class="metrics">
+            <div><dt>Тепловая мощность</dt><dd>196 <span>МВт</span></dd></div>
+            <div><dt>Тяга в вакууме</dt><dd>35,28 <span>кН</span></dd></div>
+            <div><dt>Удельный импульс</dt><dd>910 <span>с</span></dd></div>
+            <div><dt>H₂ на выходе</dt><dd>≈3000 <span>K</span></dd></div>
+          </dl>
+          <div class="flowline" aria-hidden="true"><span>P</span><i>→</i><span>T</span><i>→</i><span>v<sub>e</sub></span><i>→</i><span>F</span></div>
+          <p class="panel__note">Открытые сводные данные. Не паспорт изделия и не результат расчёта этой страницы.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section section--glow" id="model3d" aria-labelledby="model3d-title">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="chapter"><span>01</span> 3D-модель</p>
+            <h2 id="model3d-title">Уравнения — на макете.</h2>
+          </div>
+          <p class="section-lead">Тот же параметрический макет 11Б91 / РД-0410, что на стенде. Крутите сцену, включайте рентген и подсвечивайте узлы, о которых говорят уравнения.</p>
+        </div>
+
+        <div class="mv" data-model-viewer data-model-mode="physics">
+          <div class="mv__stage" data-model-stage>
+            <canvas class="mv__canvas" data-model-canvas aria-label="Интерактивная 3D-модель 11Б91 / РД-0410: разрез ядерного ракетного двигателя"></canvas>
+            <span class="mv__tag">11Б91 / РД-0410 · concept_only</span>
+            <span class="mv__label" data-model-anchor="core">Активная зона · P, C, T</span>
+            <span class="mv__label" data-model-anchor="drums">Барабаны · ρ</span>
+            <span class="mv__label" data-model-anchor="nozzle">Сопло · v<sub>e</sub>, F</span>
+            <span class="mv__label" data-model-anchor="pump">Турбонасос · ṁ</span>
+          </div>
+          <div class="mv__tools" role="group" aria-label="Управление 3D-моделью">
+            <button class="mv__btn" type="button" data-model-toggle="spin" aria-pressed="true">⟳ Вращение</button>
+            <button class="mv__btn" type="button" data-model-toggle="xray" aria-pressed="false">Рентген</button>
+            <button class="mv__btn" type="button" data-model-focus="fuel" aria-pressed="false">Активная зона</button>
+            <button class="mv__btn" type="button" data-model-focus="nozzle" aria-pressed="false">Сопло</button>
+            <button class="mv__btn" type="button" data-model-action="reset">Сброс</button>
+            <span class="mv__status" data-model-status aria-live="polite">Загрузка 3D-модели…</span>
+          </div>
+          <p class="mv__hint">Крутите мышью или свайпом · колесо — масштаб · подсветка и рентген — только для чтения модели.</p>
+        </div>
+        <p class="data-note">Геометрия <code>concept_only</code>: 146 узлов, 109 400 граней. Это учебный макет, а не чертёж и не подтверждение размеров изделия.</p>
+      </div>
+    </section>
+
+    <section class="section" id="points" aria-labelledby="points-title">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="chapter"><span>02</span> опорные точки</p>
+            <h2 id="points-title">Открытые числа — начало расчёта.</h2>
+          </div>
+          <p class="section-lead">Первые четыре величины — открытые сводные данные. Остальные три — следствия формул, а не дополнительные измерения.</p>
+        </div>
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead><tr><th>Величина</th><th class="r">Значение</th><th>Откуда</th></tr></thead>
+            <tbody>
+              <tr><td>Тепловая мощность</td><td class="r">196 МВт</td><td><a href="https://ru.wikipedia.org/wiki/%D0%A0%D0%94-0410" target="_blank" rel="noopener">РД-0410, Википедия</a>; открытые сводки</td></tr>
+              <tr><td>Температура H₂ на выходе</td><td class="r">3000 K</td><td><a href="https://gthjjs.spacejournal.cn/cn/article/pdf/preview/10.7673/j.issn.1006-2793.2023.03.010.pdf" target="_blank" rel="noopener">сводная таблица Journal of Solid Rocket Technology, 2023</a></td></tr>
+              <tr><td>Тяга в вакууме</td><td class="r">35,28 кН</td><td>Википедия; сводка</td></tr>
+              <tr><td>Удельный импульс</td><td class="r">910 с</td><td>Википедия; сводка</td></tr>
+              <tr><td>Расход</td><td class="r">3,953 кг/с</td><td><code>ṁ = F/(Isp·g₀)</code>; совпадает с округлённым «4 кг/с»</td></tr>
+              <tr><td><code>cp_eff</code></td><td class="r">18,36 кДж/(кг·К)</td><td><code>P/(ṁ·(3000−300))</code>; поглощает диссоциацию и неидеальность</td></tr>
+              <tr><td><code>η_сопла</code></td><td class="r">0,803</td><td><code>(Isp·g₀)²/(2·cp_eff·2700)</code> — калибровка по 910 с</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="data-note">В формуле тяги <code>F = ṁ·v_e + (p_e − p_a)·A_e</code> член давления отдельно не разрешается: для стенда принято <code>F = ṁ·v_e</code>. Это часть 0-D-упрощения.</p>
+      </div>
+    </section>
+
+    <section class="section section--glow" id="equations" aria-labelledby="equations-title">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="chapter"><span>03</span> уравнения</p>
+            <h2 id="equations-title">Три блока, одна система.</h2>
+          </div>
+          <p class="section-lead">Мощность, температура и скорость связаны. Схема по времени — дробный шаг ≤ 0,005 с модельного времени и неявный Эйлер для P, C.</p>
+        </div>
+
+        <div class="eq-grid eq-grid--3">
+          <article class="eq-card" id="neutrons">
+            <p class="eq-card__top"><b>01</b> нейтронная кинетика</p>
+            <h3>Мощность следует за реактивностью</h3>
+            <div class="eq-display">\[
+              \frac{dP}{dt}=\frac{\rho-\beta_{\mathrm{eff}}}{\Lambda}P+\lambda C,\qquad
+              \frac{dC}{dt}=\frac{\beta_{\mathrm{eff}}}{\Lambda}P-\lambda C
+            \]</div>
+            <div class="eq-display">\[
+              \rho=\rho_{\text{барабанов}}-\alpha_T\,(T-T_{\text{вх}})
+            \]</div>
+            <p>Одна эффективная группа запаздывающих нейтронов. <code>β_eff = 6,5·10⁻³</code>, <code>Λ = 10⁻⁴ с</code>, <code>λ = 0,08 с⁻¹</code>. <code>α_T</code> выбран так, что обратная связь обнуляет избыточную реактивность при 3000 K.</p>
+            <div class="eq-tags"><span>пуск: ρ = +5,0·10⁻³</span><span>останов: ρ = −0,05</span><span>α_T = 1,85·10⁻⁶ К⁻¹</span></div>
+          </article>
+
+          <article class="eq-card" id="heat">
+            <p class="eq-card__top"><b>02</b> тепловой баланс АЗ</p>
+            <h3>Тепло активной зоны и водород</h3>
+            <div class="eq-display">\[
+              C_{\text{АЗ}}\,\frac{dT}{dt}
+              =P-\dot m\,c_{p,\mathrm{eff}}\,(T-T_{\text{вх}})
+            \]</div>
+            <div class="eq-display">\[
+              \dot m=\dot m_{\text{ном}}\cdot(\text{доля расхода})
+            \]</div>
+            <p><code>cp_eff = 18,36 кДж/(кг·К)</code> следует из <code>P/(ṁ·ΔT)</code> при 196 МВт, 3,95 кг/с и 2700 K. <code>T_вх = 300 K</code>. <code>C_АЗ = 1,0 МДж/К</code> — оценка: ≈2000 кг × 500 Дж/(кг·К), не паспортная величина.</p>
+            <div class="eq-tags"><span>τ насоса = 4 с</span><span>τ расхода = 3 с</span><span>T_охл_стоп = 320 K</span></div>
+          </article>
+
+          <article class="eq-card" id="nozzle">
+            <p class="eq-card__top"><b>03</b> сопло, тяга, I<sub>sp</sub></p>
+            <h3>Скорость из энергии нагрева</h3>
+            <div class="eq-display">\[
+              v_e=\sqrt{2\,\eta_{\text{сопла}}\,c_{p,\mathrm{eff}}\,(T-T_{\text{вх}})}
+            \]</div>
+            <div class="eq-display">\[
+              F=\dot m\,v_e,\qquad I_{sp}=\frac{v_e}{g_0}
+            \]</div>
+            <p>В опорной точке: <code>ṁ = 3,953 кг/с</code>, <code>T = 3000 K</code> → <code>v_e = 8,92 км/с</code> → <code>F = 35,28 кН</code>, <code>I_sp = 910 с</code>. КПД сопла <code>η = 0,803</code> откалиброван по 910 с.</p>
+            <div class="eq-tags"><span>P_старт = 10 кВт</span><span>время показа ×10</span></div>
+          </article>
+        </div>
+        <p class="data-note">Все коэффициенты кинетики, теплоёмкость и времена — порядковые оценки. Их изменения сдвигают переходные процессы. Это учебная 0-D-модель, а не проект реактора.</p>
+      </div>
+    </section>
+
+    <section class="section" id="assumptions" aria-labelledby="assumptions-title">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="chapter"><span>04</span> допущения</p>
+            <h2 id="assumptions-title">Не паспорт РД-0410.</h2>
+          </div>
+          <p class="section-lead">Числа ниже — явные оценки, допущения и калибровки. Их нельзя выдавать за измеренные параметры двигателя.</p>
+        </div>
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead><tr><th>Параметр</th><th class="r">Значение</th><th>Смысл</th></tr></thead>
+            <tbody>
+              <tr><td><code>β_eff</code></td><td class="r">6,5·10⁻³</td><td>порядок для теплового уран-235 реактора</td></tr>
+              <tr><td><code>Λ</code></td><td class="r">10⁻⁴ с</td><td>поколение мгновенных нейтронов, порядок</td></tr>
+              <tr><td><code>λ</code></td><td class="r">0,08 с⁻¹</td><td>одна эффективная группа запаздывающих нейтронов</td></tr>
+              <tr><td><code>ρ_пуск</code></td><td class="r">+5,0·10⁻³</td><td>избыточная реактивность после установления расхода, меньше <code>β_eff</code></td></tr>
+              <tr><td><code>ρ_останов</code></td><td class="r">−0,05</td><td>ввод отрицательной реактивности</td></tr>
+              <tr><td><code>α_T</code></td><td class="r">1,85·10⁻⁶ К⁻¹</td><td>калибровка на <code>T_ном = 3000 K</code></td></tr>
+              <tr><td><code>C_АЗ</code></td><td class="r">1,0 МДж/К</td><td>оценка: ≈2000 кг × 500 Дж/(кг·К); масса из сводки, теплоёмкость — допущение</td></tr>
+              <tr><td><code>τ_насоса</code>, <code>τ_расхода</code></td><td class="r">4 с, 3 с</td><td>инерция привода и контура</td></tr>
+              <tr><td><code>T_вх</code></td><td class="r">300 K</td><td>граница модели; регенератор и контуры охлаждения не разбиты</td></tr>
+              <tr><td><code>P_старт</code></td><td class="r">10 кВт</td><td>начальная точка из состояния ожидания, не пусковой источник</td></tr>
+              <tr><td><code>T_охл_стоп</code></td><td class="r">320 K</td><td>ниже этой температуры продувка после останова выключается</td></tr>
+              <tr><td>Время показа</td><td class="r">×10</td><td>ускорение playback; <code>t_мод</code> на экране — секунды модели</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--glow" id="run" aria-labelledby="run-title">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="chapter"><span>05</span> проверочный прогон</p>
+            <h2 id="run-title">Что показал прогон.</h2>
+          </div>
+          <p class="section-lead">Четыре теста: опорная точка, выход на 99 % <code>T_ном</code>, останов и повторный пуск. Все проходят.</p>
+        </div>
+        <div class="evidence-grid">
+          <article class="evidence-card">
+            <div class="evidence-card__top"><b>×10 · Chrome</b><span class="status-pill">порог 99,5 %</span></div>
+            <h3>≈120 с до номинала</h3>
+            <p>От 10 кВт и 300 K до фазы «НОМИНАЛЬНЫЙ РЕЖИМ». На границе: 196,2 МВт · 2994 K · 3,95 кг/с · 35,2 кН · 909 с; при расчёте до установления: 196,0 МВт · 3000 K · 35,28 кН · 910 с.</p>
+          </article>
+          <article class="evidence-card">
+            <div class="evidence-card__top"><b>останов</b><span class="status-pill">ρ = −0,05</span></div>
+            <h3>2 с → 34 с → ≈93 с</h3>
+            <p>Через 2 с модели — 18,1 МВт и 2666 K; через 34 с — 1,9 МВт и 586 K; «ОЖИДАНИЕ ПУСКА» — примерно через 93 с после останова. Повторный пуск снова выводит на номинал.</p>
+          </article>
+          <article class="evidence-card">
+            <div class="evidence-card__top"><b>4 теста</b><span class="status-pill">cargo test</span></div>
+            <h3>Проверки проходят</h3>
+            <p><code>cargo test --locked -p harness3d rd0410_physics --lib</code>: опорная точка, выход на 99 % <code>T_ном</code>, останов, повторный пуск. В headless-Chrome прогоне — без ошибок загрузки сцены.</p>
+          </article>
+        </div>
+        <p class="data-note">Прогон — численная проверка учебной 0-D-модели, а не испытание РД-0410. Время показа ускорено ×10.</p>
+      </div>
+    </section>
+
+    <section class="section" id="limits" aria-labelledby="limits-title">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="chapter"><span>06</span> границы</p>
+            <h2 id="limits-title">Чего здесь сознательно нет.</h2>
+          </div>
+          <p class="section-lead">Граница — часть результата. Модель отвечает на вопрос «согласованы ли числа?», а не на вопрос «каков двигатель на испытаниях?».</p>
+        </div>
+        <div class="limit-grid">
+          <article class="limit-card limit-card--ok">
+            <div class="limit-card__k">L0 · что есть</div>
+            <h3>ODE + алгебра</h3>
+            <ul>
+              <li>Точечная одногрупповая кинетика нейтронов и температурная обратная связь.</li>
+              <li>Тепловой баланс активной зоны, эффективные <code>cp_eff</code> и <code>C_АЗ</code>.</li>
+              <li>Энергия нагрева → скорость → тяга → удельный импульс.</li>
+              <li>Явные допущения, четыре теста и воспроизводимый стенд.</li>
+            </ul>
+          </article>
+          <article class="limit-card limit-card--no">
+            <div class="limit-card__k">чего нет</div>
+            <h3>Пространства и материалов</h3>
+            <ul>
+              <li>Пространственной нейтроники, CFD и теплопроводности.</li>
+              <li>Распада продуктов деления, химического равновесия и диссоциации H₂.</li>
+              <li>Конкретных материалов, радиационной безопасности и проектирования реактора.</li>
+              <li>Валидации по испытаниям РД-0410 и точных паспортных параметров.</li>
+            </ul>
+          </article>
+        </div>
+        <div class="warning"><strong>Главное.</strong> Коэффициенты кинетики и теплоёмкости — порядковые оценки; их изменения сдвигают переходные процессы. Это учебная 0-D-модель, а не проект реактора и не руководство к управлению двигателем.</div>
+      </div>
+    </section>
+
+    <section class="section" id="next" aria-labelledby="next-title">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="chapter"><span>07</span> следующее ядро</p>
+            <h2 id="next-title">От точки — к полю.</h2>
+          </div>
+          <p class="section-lead">Черновик следующего расчётного ядра и его 13 тестов лежат в NEXT-PHYSICS.md. К основному стенду оно ещё не подключено.</p>
+        </div>
+        <div class="next-card">
+          <p class="next-card__k">NASA-7 · шесть групп · остаточное тепло</p>
+          <h3>Что добавляет следующее ядро</h3>
+          <p>NASA-7 для H₂ с переменной <code>c_p(T)</code>, шесть групп запаздывающих нейтронов, остаточное тепло Уэя–Вигнера, условие запирания сопла и тяга <code>F = ṁ·v_e + p_e·A_e</code>. Границы те же: 0-D, без пространственной нейтроники и CFD.</p>
+          <div class="reading-links">
+            <a href="math.html">Математическая физика РД-0410 <span aria-hidden="true">→</span></a>
+            <a href="docs/NEXT-PHYSICS.md">NEXT-PHYSICS.md <span aria-hidden="true">→</span></a>
+            <a href="materials.html">Материаловедческий слой <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <div class="source-block">
+        <div>
+          <h3>Источники и исходники</h3>
+          <p>Числа, формулы и границы — из PHYSICS.md и NEXT-PHYSICS.md. Видео — исходный материал, не учебник.</p>
+        </div>
+        <div class="source-links">
+          <a href="docs/PHYSICS.md">PHYSICS.md</a>
+          <a href="docs/NEXT-PHYSICS.md">NEXT-PHYSICS.md</a>
+          <a href="docs/MATERIALS.md">MATERIALS.md</a>
+          <a href="docs/video-evidence.json">video-evidence.json</a>
+          <a href="https://ru.wikipedia.org/wiki/%D0%A0%D0%94-0410" target="_blank" rel="noopener">Википедия · РД-0410 ↗</a>
+          <a href="https://youtu.be/35jLkIaA5WQ" target="_blank" rel="noopener">YouTube · исходное видео ↗</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap site-footer__inner">
+      <p class="site-footer__brand">HARNESS 3D <span>/ 0-D ФИЗИКА</span></p>
+      <nav class="site-footer__links" aria-label="Навигация в подвале">
+        <a href="index.html">Цифровой стенд 11Б91 / РД-0410</a>
+        <a href="history.html">История</a>
+        <a href="math.html">Математическая физика</a>
+        <a href="materials.html">Материалы</a>
+        <a href="https://github.com/yunusovt983-art/3d_nuclear_engineering" target="_blank" rel="noopener">Репозиторий ↗</a>
+      </nav>
+      <p class="colophon">Учебный концепт · concept_only · 19.12.2026</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      if (!window.renderMathInElement) return;
+      renderMathInElement(document.body, {
+        delimiters: [
+          { left: '\\[', right: '\\]', display: true },
+          { left: '\\(', right: '\\)', display: false }
+        ],
+        throwOnError: false
+      });
+    });
+  </script>
+  <script type="module" src="article-model.js"></script>
+</body>
+</html>
