@@ -1,0 +1,502 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore an educational 3D reconstruction of the Soviet 11B91 / RD-0410 nuclear rocket engine. A visual concept with simplified physics and unverified dimensions.">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="google-site-verification" content="7k3ns9Z7zEvqkxVkdekcZxntkgNQRNMn9FzLG-WEF6M">
+  <meta name="author" content="Harness 3D">
+  <meta name="keywords" content="RD-0410, 11B91, nuclear rocket engine, USSR, 3D visualization, Harness 3D, model">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:site_name" content="Harness 3D">
+  <meta property="og:title" content="11B91 / RD-0410 — Soviet nuclear rocket engine in 3D">
+  <meta property="og:description" content="An educational RD-0410 visualization with 146 nodes, simplified physics and explicit limits.">
+  <meta property="og:url" content="https://yunusovt983-art.github.io/3d_nuclear_engineering/en.html">
+  <meta property="og:image" content="https://yunusovt983-art.github.io/3d_nuclear_engineering/og.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:secure_url" content="https://yunusovt983-art.github.io/3d_nuclear_engineering/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="RD-0410 interactive 3D exhibit by Harness 3D.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="11B91 / RD-0410 — Soviet nuclear rocket engine in 3D">
+  <meta name="twitter:description" content="An educational RD-0410 visualization with 146 nodes, simplified physics and explicit limits.">
+  <meta name="twitter:image" content="https://yunusovt983-art.github.io/3d_nuclear_engineering/og.jpg">
+  <meta name="twitter:image:alt" content="RD-0410 interactive 3D exhibit by Harness 3D.">
+  <link rel="canonical" href="https://yunusovt983-art.github.io/3d_nuclear_engineering/en.html">
+  <link rel="sitemap" type="application/xml" href="https://yunusovt983-art.github.io/3d_nuclear_engineering/sitemap.xml">
+  <meta name="theme-color" content="#031017">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <title>11B91 / RD-0410 — Soviet nuclear rocket engine in 3D</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #e1f1f6;
+      --muted: #6f96a4;
+      --dim: #3e6470;
+      --line: rgba(96, 169, 190, .25);
+      --line-strong: rgba(96, 202, 225, .56);
+      --cyan: #64d9ee;
+      --cyan-soft: rgba(100, 217, 238, .55);
+      --orange: #ff9a5c;
+      --orange-soft: rgba(255, 154, 92, .34);
+      --panel: rgba(4, 12, 17, .62);
+      --mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      overflow: hidden;
+      color: var(--ink);
+      background:
+        radial-gradient(720px 640px at 49% 48%, #10313b 0%, #0a1d26 34%, #050c12 67%, #020509 100%);
+      font-family: var(--sans);
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      opacity: .42;
+      background-image:
+        linear-gradient(rgba(89, 158, 176, .055) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(89, 158, 176, .055) 1px, transparent 1px);
+      background-size: 58px 58px;
+      mask-image: radial-gradient(ellipse 72% 72% at 48% 48%, #000 12%, transparent 78%);
+    }
+    body::after {
+      content: "";
+      position: fixed;
+      left: 0;
+      right: 0;
+      top: -25%;
+      height: 22%;
+      z-index: 1;
+      pointer-events: none;
+      background: linear-gradient(180deg, transparent, rgba(116, 220, 240, .035), transparent);
+      animation: scanlamp 19s linear infinite;
+    }
+    @keyframes scanlamp { to { transform: translateY(690%); } }
+    #app, #app canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+    .frame { position: fixed; inset: 22px; z-index: 1; border: 1px solid var(--line); border-radius: 2px; pointer-events: none; }
+    .frame::before, .frame::after {
+      content: "";
+      position: absolute;
+      width: 16px;
+      height: 16px;
+      border-color: var(--cyan-soft);
+    }
+    .frame::before { top: -1px; left: -1px; border-top: 1px solid; border-left: 1px solid; }
+    .frame::after { right: -1px; bottom: -1px; border-right: 1px solid; border-bottom: 1px solid; }
+
+    header { position: fixed; left: 58px; top: 84px; z-index: 4; width: min(560px, 43vw); pointer-events: none; }
+    .eyebrow { display: flex; align-items: center; gap: 10px; font: 10px/1.4 var(--mono); letter-spacing: .22em; color: var(--muted); text-transform: uppercase; }
+    .eyebrow::before { content: ""; width: 8px; height: 8px; border: 1px solid var(--cyan); transform: rotate(45deg); box-shadow: 0 0 12px var(--cyan-soft); }
+    h1 { margin: 15px 0 4px; font-size: clamp(40px, 4.3vw, 68px); line-height: .92; letter-spacing: -.055em; font-weight: 560; }
+    h1 span { color: var(--cyan); font-weight: 180; padding: 0 .1em; }
+    .lede { margin: 12px 0 0; max-width: 410px; font-size: 13px; line-height: 1.55; color: #98b3be; }
+    .lede b { color: #d5e9ef; font-weight: 500; }
+
+    .pipeline { display: flex; align-items: stretch; gap: 0; margin-top: 22px; width: max-content; max-width: 100%; }
+    .pipebox { padding: 8px 12px 7px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .pipebox:first-child { border-left: 1px solid var(--line); }
+    .pipebox:last-child { border-right: 1px solid var(--line); }
+    .pipebox i { display: block; font: normal 8px/1.2 var(--mono); color: var(--dim); letter-spacing: .16em; }
+    .pipebox b { display: block; margin-top: 4px; font: 500 11px/1.4 var(--mono); color: #b7d6df; }
+    .pipebox b em { font-style: normal; color: var(--cyan); }
+    .pipebox + .pipebox { border-left: 1px solid var(--line); }
+
+    .page-nav { display: flex; align-items: center; flex-wrap: wrap; gap: 5px; max-width: 300px; margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--line); pointer-events: auto; }
+    .page-nav__label { margin-right: 4px; color: var(--dim); font: 500 8px/1.4 var(--mono); letter-spacing: .16em; text-transform: uppercase; }
+    .page-nav a { display: inline-flex; align-items: center; padding: 5px 9px; border: 1px solid var(--line); border-radius: 3px; background: rgba(5, 15, 21, .58); color: #9fc3ce; font: 500 10px/1.2 var(--mono); letter-spacing: .015em; text-decoration: none; transition: border-color .18s, color .18s, background .18s; }
+    .page-nav a:hover { border-color: var(--cyan-soft); color: var(--ink); background: rgba(15, 54, 66, .5); }
+    .page-nav a[aria-current="page"] { border-color: rgba(100, 217, 238, .47); background: rgba(15, 54, 66, .58); color: #c5f0f8; }
+    .page-nav a.page-nav__math { border-color: rgba(255, 154, 92, .4); color: #ffc29b; }
+    .page-nav a.page-nav__math:hover { border-color: var(--orange); color: #fff; }
+    .page-nav a:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+    .top-right { position: fixed; right: 56px; top: 76px; z-index: 5; display: flex; flex-direction: column; align-items: flex-end; gap: 12px; }
+    .badge { display: inline-flex; align-items: center; gap: 8px; padding: 8px 13px; border: 1px solid var(--orange-soft); border-radius: 999px; background: rgba(18, 12, 8, .46); color: #f0b593; font: 9px/1 var(--mono); letter-spacing: .14em; white-space: nowrap; }
+    .badge::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--orange); box-shadow: 0 0 9px var(--orange); }
+    .source { color: #86b8c4; font: 10px/1.4 var(--mono); letter-spacing: .04em; text-decoration: none; pointer-events: auto; }
+    .source:hover { color: var(--cyan); }
+
+    .readout { position: fixed; right: 56px; top: 157px; z-index: 4; width: 214px; pointer-events: none; border-left: 1px solid var(--line); padding-left: 17px; }
+    .readout-k { margin: 0 0 10px; padding-bottom: 8px; border-bottom: 1px solid var(--line); font: 9px/1.2 var(--mono); letter-spacing: .19em; color: var(--dim); }
+    .readout dl { margin: 0; display: grid; gap: 12px; }
+    .readout div { display: grid; gap: 2px; }
+    .readout dt { font: 8px/1.2 var(--mono); letter-spacing: .18em; color: var(--dim); }
+    .readout dd { margin: 0; font: 11px/1.44 var(--mono); color: #a8c8d2; }
+    .readout dd.warn { color: #ecb394; }
+
+    .heat-panel { position: fixed; right: 56px; top: 402px; z-index: 4; width: 214px; padding-left: 17px; border-left: 1px solid rgba(255, 154, 92, .4); pointer-events: none; }
+    .heat-k { display: flex; align-items: center; gap: 7px; margin: 0 0 11px; padding-bottom: 8px; border-bottom: 1px solid rgba(255, 154, 92, .2); color: #f2b48d; font: 9px/1.2 var(--mono); letter-spacing: .16em; }
+    .heat-k::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: #ff8c4b; box-shadow: 0 0 11px #ff8a46; }
+    .phase { display: flex; align-items: center; gap: 6px; margin: 0 0 10px; color: #a9c7d1; font: 9px/1.25 var(--mono); letter-spacing: .07em; }
+    .phase::before { content: ""; width: 4px; height: 4px; border-radius: 50%; background: #5c8794; }
+    body.engine-running .phase { color: #ffc29b; }
+    body.engine-running .phase::before { background: #ff8c4b; box-shadow: 0 0 8px #ff8a46; }
+    .meters { display: grid; gap: 6px; margin-top: 13px; }
+    .meter { display: flex; align-items: center; gap: 6px; color: #7096a3; font: 8px/1.15 var(--mono); letter-spacing: .05em; }
+    .meter span { width: 60px; flex: none; }
+    .meter i { display: block; flex: 1; height: 3px; background: rgba(96,169,190,.17); overflow: hidden; }
+    .meter b { display: block; width: 0; height: 100%; background: linear-gradient(90deg, rgba(100,217,238,.72), #ff9a5c); transition: width .12s linear; }
+    .meter em { width: 52px; flex: none; text-align: right; font-style: normal; color: #bdd5de; white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .isp-line { margin: 10px 0 0; color: #83a7b3; font: 8px/1.55 var(--mono); letter-spacing: .03em; white-space: nowrap; }
+    .isp-line b { color: #ffd0ac; font-weight: 500; font-variant-numeric: tabular-nums; }
+    .heat-track { position: relative; height: 8px; border: 1px solid rgba(125, 170, 183, .24); border-radius: 2px; overflow: hidden; background: linear-gradient(90deg, #3a9fb7 0%, #74ddeb 20%, #f7c56e 49%, #ff8f47 72%, #ff4b25 100%); box-shadow: 0 0 16px rgba(255, 95, 42, .2); }
+    .heat-sweep { position: absolute; top: -2px; bottom: -2px; width: 28px; left: 0; border-radius: 50%; background: radial-gradient(ellipse at center, rgba(255, 255, 225, .95), rgba(255, 180, 83, .45) 45%, transparent 72%); filter: blur(1px); animation: heatflow 3.8s ease-in-out infinite alternate; }
+    @keyframes heatflow { from { left: 2%; } to { left: 82%; } }
+    .heat-labels { display: flex; justify-content: space-between; margin-top: 5px; color: #6f96a4; font: 8px/1.2 var(--mono); letter-spacing: .04em; }
+    .heat-note { margin: 12px 0 0; color: #7f9da7; font: 10px/1.55 var(--mono); }
+    .heat-note b { color: #c7b1a0; font-weight: 400; }
+    button.power { border-color: rgba(255, 154, 92, .42); color: #ffceb0; }
+    button.power.running { border-color: rgba(255, 112, 62, .82); background: rgba(80, 26, 11, .64); color: #ffe6d2; box-shadow: 0 0 18px rgba(255,100,40,.15); }
+
+    .side-ruler { position: fixed; right: 25px; top: 27%; bottom: 27%; width: 8px; z-index: 2; opacity: .55; pointer-events: none; background: repeating-linear-gradient(to bottom, transparent 0 14px, var(--line-strong) 14px 15px, transparent 15px 29px); }
+    .side-ruler::after { content: "Y"; position: absolute; right: 0; top: -20px; color: var(--dim); font: 9px/1 var(--mono); }
+
+    .hint { position: fixed; left: 58px; bottom: 53px; z-index: 4; max-width: 440px; font: 10px/1.75 var(--mono); letter-spacing: .015em; color: var(--muted); pointer-events: none; }
+    .hint b { font-weight: 500; color: #c5dce4; }
+    .hint .key { display: inline-block; margin: 0 2px; padding: 0 4px; border: 1px solid var(--line); border-radius: 2px; color: #b2d4dd; font-size: 9px; }
+
+    .controls { position: fixed; right: 56px; bottom: 50px; z-index: 8; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; max-width: 540px; }
+    button { border: 1px solid var(--line); border-radius: 3px; background: rgba(5, 15, 21, .78); color: #8caeba; padding: 8px 10px 7px; font: 10px/1.2 var(--mono); letter-spacing: .03em; cursor: pointer; backdrop-filter: blur(12px); transition: border-color .18s, color .18s, background .18s; }
+    button:hover { border-color: var(--cyan-soft); color: var(--ink); }
+    button:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+    button.on { border-color: rgba(100, 217, 238, .47); background: rgba(15, 54, 66, .58); color: #c5f0f8; }
+    .controls .math-link { display: inline-flex; align-items: center; border: 1px solid rgba(100, 217, 238, .38); border-radius: 3px; background: rgba(5, 15, 21, .78); color: #a9dce8; padding: 8px 10px 7px; font: 10px/1.2 var(--mono); letter-spacing: .03em; text-decoration: none; backdrop-filter: blur(12px); transition: border-color .18s, color .18s, background .18s; }
+    .controls .math-link:hover { border-color: var(--cyan-soft); color: var(--ink); background: rgba(15, 54, 66, .58); }
+    .controls .math-link:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+
+    .status { position: fixed; left: 50%; bottom: 54px; transform: translateX(-50%); z-index: 5; max-width: 36vw; text-align: center; pointer-events: none; font: 9px/1.4 var(--mono); letter-spacing: .06em; color: var(--dim); }
+    .status.ready { color: var(--muted); }
+    .status.ready::before { content: ""; display: inline-block; width: 5px; height: 5px; margin-right: 6px; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 8px var(--cyan); vertical-align: 1px; }
+    .status.error { color: #ffad8b; }
+
+    .callout { position: fixed; z-index: 4; display: flex; align-items: center; gap: 0; pointer-events: none; opacity: 0; transition: opacity .3s; }
+    .callout.on { opacity: 1; }
+    .callout[data-side="right"] { transform: translate(0, -50%); }
+    .callout[data-side="left"] { flex-direction: row-reverse; transform: translate(-100%, -50%); }
+    .callout .node { flex: none; width: 8px; height: 8px; border: 1px solid var(--cyan); border-radius: 50%; box-shadow: 0 0 12px var(--cyan-soft), inset 0 0 4px var(--cyan-soft); }
+    .callout .bar { flex: none; width: 31px; height: 1px; background: linear-gradient(90deg, var(--cyan-soft), rgba(100, 217, 238, .2)); }
+    .callout[data-side="left"] .bar { background: linear-gradient(270deg, var(--cyan-soft), rgba(100, 217, 238, .2)); }
+    .callout .tag { display: grid; gap: 2px; padding: 5px 8px 4px; border-left: 1px solid var(--cyan-soft); background: linear-gradient(90deg, rgba(7, 23, 29, .65), rgba(7, 23, 29, .12)); }
+    .callout[data-side="left"] .tag { text-align: right; border-left: 0; border-right: 1px solid var(--cyan-soft); background: linear-gradient(270deg, rgba(7, 23, 29, .65), rgba(7, 23, 29, .12)); }
+    .callout b { color: #cae5ed; font: 9px/1.15 var(--mono); letter-spacing: .1em; white-space: nowrap; }
+    .callout em { color: var(--muted); font: 8px/1.15 var(--mono); font-style: normal; white-space: nowrap; }
+
+    .no-labels .callout { opacity: 0 !important; }
+
+    .corner-code { position: fixed; left: 58px; bottom: 28px; z-index: 4; font: 8px/1 var(--mono); letter-spacing: .16em; color: #294a55; pointer-events: none; }
+
+    .physics-overlay { position: fixed; inset: 0; z-index: 30; display: flex; align-items: center; justify-content: center; padding: 24px; background: rgba(1, 6, 9, .82); backdrop-filter: blur(11px); opacity: 0; visibility: hidden; transition: opacity .22s, visibility .22s; }
+    .physics-overlay.open { opacity: 1; visibility: visible; }
+    .physics-card { position: relative; width: min(920px, 100%); max-height: 90vh; overflow: auto; padding: 30px 36px 28px; border: 1px solid rgba(100, 217, 238, .36); background: linear-gradient(145deg, rgba(8, 27, 35, .985), rgba(3, 10, 14, .985)); box-shadow: 0 30px 110px rgba(0, 0, 0, .72); color: #b8d4de; }
+    .physics-kicker { color: #63d9ee; font: 9px/1.2 var(--mono); letter-spacing: .17em; }
+    .physics-card h2 { margin: 12px 0 9px; color: #e4f4f8; font: 560 38px/1.06 var(--sans); letter-spacing: -.035em; }
+    .physics-lead { margin: 0 0 23px; max-width: 760px; color: #8aa9b4; font: 13px/1.55 var(--sans); }
+    .physics-grid { display: grid; grid-template-columns: 1.06fr .94fr; gap: 28px; }
+    .physics-col { display: grid; align-content: start; gap: 16px; }
+    .physics-step h3, .physics-box h3 { margin: 0 0 6px; color: #d8eef4; font: 500 15px/1.25 var(--sans); }
+    .physics-step h3 span { display: inline-block; margin-right: 7px; color: #ff9a5c; font: 10px/1.2 var(--mono); letter-spacing: .08em; }
+    .physics-step p, .physics-box p { margin: 0; font-size: 12px/1.6 var(--sans); color: #90aeb9; }
+    .physics-step code, .physics-box code { color: #c8e9f0; font: 11px/1 var(--mono); }
+    .formula { margin: 9px 0 0; padding: 8px 11px; border-left: 2px solid var(--orange); background: rgba(255, 154, 92, .055); color: #ffe2c8; font: 12px/1.7 var(--mono); }
+    .physics-box { padding: 12px 14px; border: 1px solid rgba(96,169,190,.2); background: rgba(13, 38, 47, .34); }
+    .physics-box.warn { border-color: rgba(255,154,92,.3); background: rgba(51, 25, 12, .25); }
+    .physics-close { position: absolute; right: 16px; top: 13px; padding: 3px 9px; font-size: 20px; line-height: 1.2; color: #8fb4bf; }
+    .physics-source { margin: 16px 0 0; color: #6c929f; font: 10px/1.5 var(--mono); }
+    .physics-source a { color: #8ad9e9; }
+    @media (max-width: 720px) {
+      .physics-grid { grid-template-columns: 1fr; }
+      .physics-card { padding: 24px 21px 20px; }
+      .physics-card h2 { font-size: 29px; padding-right: 30px; }
+    }
+
+    @media (max-width: 980px) {
+      .readout, .side-ruler, .heat-panel { display: none; }
+      header { width: 58vw; }
+      .pipeline .pipebox:nth-child(n+4) { display: none; }
+      .status { display: none; }
+      .hint { max-width: 35vw; }
+      .callout em { display: none; }
+    }
+    @media (max-width: 700px) {
+      header { left: 26px; top: 30px; width: 70vw; }
+      .top-right { right: 26px; top: 28px; }
+      .source { display: none; }
+      .frame { inset: 12px; }
+      .hint { left: 26px; bottom: 105px; max-width: 70vw; }
+      .controls { right: 20px; left: 20px; bottom: 58px; justify-content: flex-start; max-width: none; }
+      .corner-code { left: 26px; bottom: 27px; }
+      .callout .bar, .callout .tag { display: none; }
+      .callout .node { width: 7px; height: 7px; }
+      .pipeline { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      body::after { animation: none; }
+    }
+
+    @media (max-width: 700px) {
+      .top-right { top: 68px; right: 18px; transform: scale(.82); transform-origin: top right; }
+      header { top: 104px; left: 20px; width: min(90vw, 355px); text-shadow: 0 1px 12px rgba(0,0,0,.9); }
+      .eyebrow { font-size: 8px; letter-spacing: .15em; }
+      h1 { font-size: 40px; margin-top: 10px; }
+      .lede { font-size: 11.5px; line-height: 1.45; max-width: 32ch; }
+      .hint { display: none; }
+      .controls { right: 12px; left: 12px; bottom: 16px; gap: 5px; }
+      .controls button { padding: 7px 8px 6px; font-size: 9px; }
+      .controls .math-link { padding: 7px 8px 6px; font-size: 9px; }
+      .page-nav { margin-top: 12px; padding-top: 9px; gap: 4px; }
+      .page-nav__label { display: none; }
+      .page-nav a { padding: 5px 7px; font-size: 9px; }
+      .corner-code { display: none; }
+    }
+    @media (max-width: 430px) {
+      .top-right { transform: scale(.72); }
+      header { top: 100px; max-width: 310px; }
+      h1 { font-size: 38px; }
+    }
+
+    .topbar { position: fixed; inset: 0 0 auto 0; z-index: 20; border-bottom: 1px solid var(--line); background: rgba(2, 9, 14, .88); backdrop-filter: blur(18px) saturate(130%); -webkit-backdrop-filter: blur(18px) saturate(130%); }
+    .topbar__inner { width: min(1180px, calc(100% - 48px)); margin-inline: auto; min-height: 58px; display: flex; align-items: center; justify-content: space-between; gap: 22px; }
+    .brand { display: inline-flex; align-items: center; gap: 9px; color: var(--ink); text-decoration: none; flex: none; }
+    .brand__mark { color: var(--cyan); font-size: 21px; line-height: 1; }
+    .brand__name { font: 600 12px/1 var(--mono); letter-spacing: .15em; white-space: nowrap; }
+    .brand__badge { padding: 4px 7px; border: 1px solid var(--line-strong); border-radius: 999px; color: var(--cyan); font: 600 9px/1 var(--mono); letter-spacing: .06em; white-space: nowrap; }
+    .topnav { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 7px 20px; }
+    .topnav a { color: var(--muted); font: 500 10.5px/1.4 var(--mono); letter-spacing: .04em; text-decoration: none; white-space: nowrap; }
+    .topnav a:hover { color: var(--cyan); }
+    .topnav .topbar__repo { padding: 7px 11px; border: 1px solid var(--line-strong); border-radius: 999px; color: var(--ink); }
+    .topnav a[aria-current="page"] { color: var(--cyan); }
+    @media (max-width: 600px) {
+      .topbar__inner { min-height: 52px; }
+      .brand__badge { display: none; }
+      .brand__name { font-size: 10.5px; }
+    }
+
+    /* Site-wide top navigation */
+    .topbar__mobile { display: none; position: relative; margin-left: auto; }
+    .topbar__mobile summary { list-style: none; display: inline-flex; align-items: center; gap: 8px; padding: 7px 12px; border: 1px solid var(--line-strong); border-radius: 999px; color: var(--ink); font: 500 10.5px/1.2 var(--mono); letter-spacing: .06em; cursor: pointer; }
+    .topbar__mobile summary::-webkit-details-marker { display: none; }
+    .topbar__mobile summary::after { content: "▾"; color: var(--cyan); font-size: 12px; }
+    .topbar__mobile[open] summary::after { content: "▴"; }
+    .topbar__mobilelinks { position: absolute; right: 0; top: calc(100% + 9px); z-index: 60; display: flex; flex-direction: column; gap: 2px; min-width: 250px; padding: 8px; border: 1px solid var(--line-strong); border-radius: 10px; background: #06141c; box-shadow: 0 20px 60px rgba(0, 0, 0, .55); }
+    .topbar__mobilelinks a { display: block; padding: 10px 12px; border-radius: 6px; color: var(--muted); font: 500 11px/1.4 var(--mono); letter-spacing: .02em; text-decoration: none; white-space: nowrap; }
+    .topbar__mobilelinks a:hover { background: rgba(100, 217, 238, .09); color: var(--ink); }
+    .topbar__mobilelinks a[aria-current="page"] { background: rgba(15, 54, 66, .65); color: #c5f0f8; }
+    @media (max-width: 1000px) {
+      .topnav { display: none; }
+      .topbar__mobile { display: block; }
+    }
+
+  </style>
+  
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "inLanguage": "en", "name": "11B91 / RD-0410 \u2014 Soviet nuclear rocket engine in 3D", "url": "https://yunusovt983-art.github.io/3d_nuclear_engineering/en.html"}</script>
+<link rel="alternate" hreflang="ru" href="https://yunusovt983-art.github.io/3d_nuclear_engineering/index.html"><link rel="alternate" hreflang="en" href="https://yunusovt983-art.github.io/3d_nuclear_engineering/en.html"></head>
+<body>
+  <nav class="topbar" aria-label="Main navigation">
+    <div class="topbar__inner">
+      <a class="brand" href="en.html" aria-label="Harness 3D — 11B91 / RD-0410 exhibit">
+        <span class="brand__mark" aria-hidden="true">◈</span>
+        <span class="brand__name">HARNESS 3D</span>
+        <span class="brand__badge">11B91 / RD-0410</span>
+      </a>
+      <div class="topnav">
+        <a href="en.html" aria-current="page">3D exhibit</a>
+        <a href="catalog.html">Catalog</a>
+        <a href="history.html">History</a>
+        <a href="math.html">Mathematical physics</a>
+        <a href="physics.html">0-D physics</a>
+        <a href="materials.html">Materials</a>
+        <a href="https://youtu.be/35jLkIaA5WQ" target="_blank" rel="noopener">YouTube ↗</a>
+        <a href="https://github.com/yunusovt983-art/3d_nuclear_engineering" target="_blank" rel="noopener" class="topbar__repo">GitHub ↗</a>      </div>
+      <details class="topbar__mobile">
+        <summary>Menu</summary>
+        <div class="topbar__mobilelinks">
+          <a href="en.html" aria-current="page">3D exhibit</a>
+          <a href="catalog.html">Catalog</a>
+          <a href="history.html">History</a>
+          <a href="math.html">Mathematical physics</a>
+          <a href="physics.html">0-D physics</a>
+          <a href="materials.html">Materials</a>
+          <a href="https://youtu.be/35jLkIaA5WQ" target="_blank" rel="noopener">YouTube ↗</a>
+          <a href="https://github.com/yunusovt983-art/3d_nuclear_engineering" target="_blank" rel="noopener">GitHub ↗</a>
+        </div>
+      </details>
+    </div>
+  </nav>
+
+  <div id="app" aria-label="Interactive 3D model of 11B91 / RD-0410"></div>
+  <div class="frame"></div>
+  <div class="side-ruler"></div>
+
+  <header>
+    <div class="eyebrow">Harness_3D · digital exhibit · 01</div>
+    <h1>11B91 <span>/</span> RD-0410</h1>
+    <p class="lede">Parametric interpretation of archival video.<br><b>146 nodes</b> · <b>109,400 triangles</b> · <b>12 materials</b>.</p>
+    <div class="pipeline" aria-label="From footage to model">
+      <div class="pipebox"><i>INPUT</i><b>7:49 · 480p</b></div>
+      <div class="pipebox"><i>ANNOTATION</i><b>74 cuts</b></div>
+      <div class="pipebox"><i>OUTPUT</i><b><em>concept_only</em></b></div>
+      <div class="pipebox"><i>FILE</i><b>GLB · 146 nodes</b></div>
+    </div>
+    <nav class="page-nav" aria-label="Site sections">
+      <span class="page-nav__label">Sections</span>
+      <a href="catalog.html">Catalog</a>
+      <a href="physics.html">0-D physics</a>
+      <a href="materials.html">Materials</a>
+      <a href="history.html">History</a>
+      <a href="math.html">Mathematical physics</a>
+    </nav>
+  </header>
+
+  <div class="top-right">
+    <div class="badge">EDUCATIONAL CONCEPT · SIMULATION ONLY</div>
+  </div>
+
+  <aside class="readout" aria-label="Model details">
+    <p class="readout-k">MODEL RECORD</p>
+    <dl>
+      <div><dt>SOURCE</dt><dd>480×360 · 25 fps · 469.3 s</dd></div>
+      <div><dt>GEOMETRY</dt><dd>146 nodes · 109,400 faces</dd></div>
+      <div><dt>SCALE</dt><dd class="warn">unverified · arbitrary units</dd></div>
+      <div><dt>METHOD</dt><dd>manual annotation · <span style="color:var(--orange)">concept_only</span></dd></div>
+    </dl>
+  </aside>
+
+  <section class="heat-panel" aria-label="0-D model readings">
+    <p class="heat-k">0-D MODEL · HEATING H<sub>2</sub></p>
+    <p class="phase" id="phase">LOADING</p>
+    <div class="heat-track" aria-hidden="true"><span class="heat-sweep"></span></div>
+    <div class="heat-labels" aria-hidden="true"><span>INPUT</span><span>OUTPUT</span></div>
+    <div class="meters" aria-label="Model estimates">
+      <div class="meter"><span>POWER</span><i><b id="meter-power"></b></i><em id="val-power">0</em></div>
+      <div class="meter"><span>CORE TEMP.</span><i><b id="meter-temp"></b></i><em id="val-temp">0</em></div>
+      <div class="meter"><span>H₂ FLOW</span><i><b id="meter-flow"></b></i><em id="val-flow">0</em></div>
+      <div class="meter"><span>THRUST</span><i><b id="meter-thrust"></b></i><em id="val-thrust">0</em></div>
+    </div>
+    <p class="isp-line">I<sub>sp</sub> <b id="val-isp">0</b> s · t<sub>sim</sub> <b id="val-time">0,0</b> s · speed ×<span id="val-scale">10</span></p>
+    <p class="heat-note">Heat path from fuel to hydrogen to nozzle.<br><b>0-D model with point kinetics and an energy balance.</b></p>
+  </section>
+
+  <div class="hint">
+    <b>Drag</b> to orbit · <b>scroll</b> to zoom · <b>right drag</b> to pan<br>
+    <span class="key">Space</span> rotate · <span class="key">X</span> X-ray · <span class="key">F</span> particles · <span class="key">T</span> play/stop · <span class="key">R</span> reset<br>
+    Form inferred from video frames. Lighting and reflections are illustrative.
+  </div>
+
+  <div class="controls" aria-label="Viewer controls">
+    <button id="spin" type="button" aria-pressed="true" class="on">Rotate</button>
+    <button id="xray" type="button" aria-pressed="false">X-ray</button>
+    <button id="flow" type="button" aria-pressed="true" class="on">Particles</button>
+    <button id="power" type="button" aria-pressed="false" class="power">▶ PLAY</button>
+    <button id="labels" type="button" aria-pressed="true" class="on">Labels</button>
+    <button id="physics-toggle" type="button" aria-pressed="false">Physics</button>
+    <button id="materials-toggle" type="button" aria-pressed="false">Materials</button>
+    <a class="math-link" href="math.html">Mathematical physics →</a>
+    <button id="reset" type="button">Reset</button>
+  </div>
+
+  <div class="status" id="status">Loading 3D exhibit…</div>
+  <div class="corner-code">H3D · VIDEO RECON / EVIDENCE-FIRST</div>
+
+  <aside class="callout" id="callout-nozzle" data-side="right"><span class="node"></span><span class="bar"></span><span class="tag"><b>01 · NOZZLE</b><em>outline from 0:20–0:32</em></span></aside>
+  <aside class="callout" id="callout-core" data-side="right"><span class="node"></span><span class="bar"></span><span class="tag"><b>02 · CORE</b><em>illustrative rods · 1:12–1:46</em></span></aside>
+  <aside class="callout" id="callout-drums" data-side="left"><span class="node"></span><span class="bar"></span><span class="tag"><b>03 · DRUMS</b><em>conceptual layout · 0:54–1:06</em></span></aside>
+  <aside class="callout" id="callout-pump" data-side="left"><span class="node"></span><span class="bar"></span><span class="tag"><b>04 · TURBOPUMP</b><em>illustrative piping</em></span></aside>
+  <aside class="callout" id="callout-plume" data-side="right"><span class="node"></span><span class="bar"></span><span class="tag"><b>05 · PLUME</b><em>artistic color scale</em></span></aside>
+
+  <section class="physics-overlay" id="physics-overlay" aria-hidden="true">
+    <article class="physics-card" role="dialog" aria-modal="true" aria-labelledby="physics-title">
+      <button class="physics-close" id="physics-close" type="button" aria-label="Close physics panel">×</button>
+      <div class="physics-kicker">HARNESS_3D · RD-0410 · 0-D MODEL</div>
+      <h2 id="physics-title">How the visualization works</h2>
+      <p class="physics-lead">The screen combines a simplified kinetics model, a single core temperature and an approximate energy balance. The exhibit illustrates relationships between variables. See <a href="physics.html">0-D physics</a>. For the full study see <a href="math.html">RD-0410 mathematical physics</a>.</p>
+      <div class="physics-grid">
+        <section class="physics-col">
+          <div class="physics-step">
+            <h3><span>01</span> Neutron kinetics</h3>
+            <p>One effective delayed group. Fission power <code>P</code> and equivalent concentration <code>C</code> depend on reactivity <code>ρ</code>:</p>
+            <div class="formula">dP/dt = ((ρ − β_eff)/Λ)·P + λ·C<br>dC/dt = (β_eff/Λ)·P − λ·C<br>ρ = ρ_drums − α_T·(T − T_in)</div>
+            <p><code>β_eff = 6.5·10⁻³</code>, <code>Λ = 10⁻⁴ s</code>, <code>λ = 0.08 s⁻¹</code>. Simulated start <code>ρ = +5.0·10⁻³</code> after flow stabilizes. Simulated stop <code>ρ = −0.05</code>. <code>α_T = 1.85·10⁻⁶ K⁻¹</code> is a calibration that offsets <code>ρ</code> at 3000 K.</p>
+          </div>
+          <div class="physics-step">
+            <h3><span>02</span> Core heat balance</h3>
+            <div class="formula">C_core · dT/dt = P − ṁ · cp_eff · (T − T_in)</div>
+            <p><code>cp_eff = 18.36 kJ/(kg·K)</code> follows from <code>P/(ṁ·ΔT)</code> at the reference point. <code>T_in = 300 K</code>. <code>C_core = 1.0 MJ/K</code> is an illustrative estimate.</p>
+          </div>
+        </section>
+        <section class="physics-col">
+          <div class="physics-step">
+            <h3><span>03</span> Nozzle, thrust and specific impulse</h3>
+            <div class="formula">v_e = √(2·η_nozzle·cp_eff·(T − T_in))<br>F = ṁ·v_e   +   (p_e − p_a)·A_e<br>I_sp = v_e / g₀</div>
+            <p>Nozzle efficiency <code>η = 0.803</code> uses the reference value for calibration. Pressure is lumped into the estimate. Reference display <code>ṁ = 3.953 kg/s</code>, <code>T = 3000 K</code> → <code>v_e = 8.92 km/s</code> → <code>F = 35.28 kN</code>, <code>I_sp = 910 s</code>.</p>
+          </div>
+          <div class="physics-box">
+            <h3>On-screen estimates</h3>
+            <p>Fission power (MW), mean core temperature (K), hydrogen flow (kg/s), thrust (kN) and I<sub>sp</sub> in seconds. The animation uses approximate response times <code>τ = 4 and 3 s</code> and a simulated stop term <code>ρ = −0.05</code> to show power falling and residual heat dissipating.</p>
+          </div>
+          <div class="physics-box warn">
+            <h3>Model limits</h3>
+            <p>The lumped model omits spatial neutron transport, CFD, heat conduction and decay heat. Displayed readings are illustrative. <code>t_sim</code> is simulation time in seconds. Geometry remains <code>concept_only</code>.</p>
+          </div>
+        </section>
+      </div>
+      <p class="physics-source">Reference data <a href="https://ru.wikipedia.org/wiki/%D0%A0%D0%94-0410" target="_blank" rel="noopener">RD-0410 on Wikipedia</a>and public summaries. Model estimates are illustrative.</p>
+    </article>
+  </section>
+
+  <section class="physics-overlay" id="materials-overlay" aria-hidden="true">
+    <article class="physics-card" role="dialog" aria-modal="true" aria-labelledby="materials-title">
+      <button class="physics-close" id="materials-close" type="button" aria-label="Close materials panel">×</button>
+      <div class="physics-kicker">HARNESS_3D · MATERIALS · VIDEO EVIDENCE</div>
+      <h2 id="materials-title">Materials in the footage</h2>
+      <p class="physics-lead">The narration at 0:20–1:05 describes the historical reactor. This panel separates statements from the footage, viewer reports and artistic choices.</p>
+      <div class="physics-grid">
+        <section class="physics-col">
+          <div class="physics-step">
+            <h3><span>0:35</span> Moderator</h3>
+            <p>The narration identifies a zirconium hydride moderator. The rendering is schematic.</p>
+          </div>
+          <div class="physics-step">
+            <h3><span>2:50</span> Metallography</h3>
+            <p>Laboratory footage shows material studies. These frames cannot establish exact composition or performance.</p>
+          </div>
+        </section>
+        <section class="physics-col">
+          <div class="physics-step">
+            <h3><span>0:42</span> Reflector and drums</h3>
+            <p>The historical description mentions beryllium and control drums. Their geometry in the exhibit is illustrative.</p>
+          </div>
+          <div class="physics-step">
+            <h3><span>4:33</span> Fuel elements</h3>
+            <p>A viewer identified a uranium carbonitride reference in the narration. Independent confirmation is pending.</p>
+          </div>
+        </section>
+      </div>
+      <p class="physics-source">Footage at 4:30–5:15 shows workshop and laboratory scenes.</p>
+      <div class="physics-box warn" style="margin-top:18px">
+        <p><b>Implications for the model.</b> The 0-D display uses an effective heat capacity and a global energy balance. Separate material properties are outside its scope. <a href="https://youtu.be/35jLkIaA5WQ" target="_blank" rel="noopener">Video</a> · <a href="materials.html">Materials</a>.</p>
+      </div>
+    </article>
+  </section>
+
+  <script>
+    window.addEventListener('error', (event) => {
+      const status = document.getElementById('status');
+      if (status) {
+        status.textContent = 'Scene error: ' + (event.message || 'loading failed');
+        status.classList.add('error');
+      }
+    });
+  </script>
+  <script type="module" src="en-exhibit.js"></script>
+</body>
+</html>
